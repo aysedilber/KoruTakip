@@ -1,0 +1,78 @@
+bottom navbar layout (TAMAM)
+
+bottom sheet layout
+
+harita dark mood (ayarlar veya profil ??)
+
+adres bar design (TAMAM)
+➡️ ikonlara basınca aksiyon
+➡️ input doluyken search davranışı
+➡️ ekle → ahır ekleme akışı
+
+iOS / Android safe area
+
+adres seçince haritayı oraya zoomlama
+
+tehditlerin animasyonu
+
+sayfalar arası geçiş 
+    📌 KoruTakip – Sayfa Geçişleri Özeti
+    1️⃣ Uygulama açılışı
+
+        Kullanıcı giriş yapar
+
+        İlk ve ana ekran: Harita (MapScreen)
+
+    2️⃣ Harita ekranı (Ana sayfa)
+
+        Üstte: Adres bar
+
+        Altta: Bottom navigation bar
+
+        Harita ekranı uygulamanın merkezi
+
+    3️⃣ Bottom Navigation Bar davranışları
+        🔔 Bildirimler
+            Harita üzerinde modal / overlay olarak açılır
+            Kapanınca → tekrar harita
+
+        ➕ Alarm Ekle
+            Harita üzerinde modal (yarım veya tam ekran) açılır
+            Alarm eklenir ya da iptal edilir    
+            Kapanınca → harita
+
+        ☰ Menü
+            Bottom sheet / modal olarak açılır
+            Haritadan tamamen kopulmaz
+
+    4️⃣ Menü içi geçiş mantığı    
+        Menü kendi içinde gezinir:
+            Menü açılır → Menü ana liste
+            Profil
+            Ayarlar
+            Cihazlar
+            Geri Bildirim
+        Menü içinden:
+            Profil → geri → Menü ana liste
+            Ayarlar → geri → Menü ana liste
+            Cihazlar → geri → Menü ana liste
+            Geri Bildirim → geri → Menü ana liste
+            Menü içindeki sayfalar haritaya gitmez, sadece menüye döner
+    5️⃣ Haritaya dönüş
+        Kullanıcı haritaya dönmek için:
+        Menü kapatır (X / aşağı kaydırma)
+        Menü dışına tıklar
+        Telefon geri tuşuna basar
+        ➡️ Otomatik olarak harita ekranı
+
+    6️⃣ Çıkış (Logout)
+        Profil veya Ayarlar içinden yapılır
+        Logout sonrası:
+        Tüm navigation sıfırlanır
+        Kullanıcı Login ekranına gider
+        Harita geçmişte kalmaz
+
+    7️⃣ Altın kural (bunu özellikle not al ⭐)
+        Harita = merkez
+        Menü = geçici
+        Menü kapandı mı → her zaman harita

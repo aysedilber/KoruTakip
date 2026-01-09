@@ -1,0 +1,250 @@
+# 🧩 1️⃣ Siyah / Beyaz Ekran Problemi
+
+### ❌ Belirti
+
+* Uygulama açılıyor
+* Hiç hata yok
+* Ama ekran siyah / beyaz
+
+### 🧠 Sebep
+
+* iOS **Dark Mode**
+* Expo Go’nun varsayılan arka planı **siyah**
+* Senin View’larında `backgroundColor` yok
+
+### ✅ Çözüm
+
+* Ana container’a açık bir renk verdik
+
+```js
+container: {
+  flex: 1,
+  backgroundColor: 'white',
+}
+```
+
+📌 Ders:
+
+> “Görünmüyor” her zaman “çalışmıyor” demek değildir.
+
+------------------------------------------------------
+
+# 🧩 2️⃣ `flex` Yazım Hatası (felx 😅)
+
+### ❌ Belirti
+
+* View ortalanmıyor
+* Hiçbir şey görünmüyor
+
+### 🧠 Sebep
+
+```js
+felx: 1
+```
+
+### ✅ Çözüm
+
+```js
+flex: 1
+```
+
+📌 Ders:
+
+> React Native stil hatalarını her zaman hata olarak fırlatmaz.
+
+------------------------------------------------------
+
+# 🧩 3️⃣ App.js – MapScreen Bağlantı Karmaşası
+
+### ❌ Belirti
+
+* Siyah ekran
+* MapScreen var ama görünmüyor
+
+### 🧠 Sebep
+
+* `App.js` içinde:
+
+  * MapScreen çağrılıyor
+  * Ama parent View tam ekran değil
+
+### ✅ Çözüm
+
+```js
+<View style={{ flex: 1 }}>
+  <MapScreen />
+</View>
+```
+
+📌 Ders:
+
+> React Native’de “ekran görünmüyor” çoğu zaman **layout problemidir**.
+
+------------------------------------------------------
+
+# 🧩 4️⃣ Yanlış Koordinat (Düğer Köyü)
+
+### ❌ Belirti
+
+* Harita açılıyor
+* Ama alakasız bir yer görünüyor
+
+### 🧠 Sebep
+
+* Latitude / longitude yanlış
+* Ya da yer değiştirmiş
+
+### ✅ Çözüm
+
+```js
+latitude: 37.5819,
+longitude: 30.02446,
+```
+
+📌 Ders:
+
+> Harita bug’larının %50’si **veri** kaynaklıdır.
+
+------------------------------------------------------
+
+# 🧩 5️⃣ `key` Uyarısı (AIRMap)
+
+### ❌ Belirti
+
+```
+Each child in a list should have a unique "key" prop
+```
+
+### 🧠 Sebep
+
+* `threats.map()` ile Marker render ediliyor
+* Ama Marker’da `key` yok / yanlış yerde
+
+### ✅ Çözüm
+
+```jsx
+<Marker key={threat.id} ... />
+```
+
+📌 Ders:
+
+> `key` → **map() varsa zorunlu**
+
+------------------------------------------------------
+
+# 🧩 6️⃣ `absoluteFillObject` Haritayı Yok Etti
+
+### ❌ Belirti
+
+* Marker’lar da gitti
+* Harita yok gibi
+
+### 🧠 Sebep
+
+* `StyleSheet.absoluteFillObject`
+* iOS + Expo’da parent View ile çakıştı
+
+### ✅ Çözüm
+
+```js
+<MapView style={{ flex: 1 }} />
+```
+
+📌 Ders:
+
+> Basit `flex: 1`, karmaşık çözümlerden daha güvenlidir.
+
+------------------------------------------------------
+
+# 🧩 7️⃣ Tehdit Marker’ları Görünmüyor
+
+### ❌ Belirti
+
+* Ahır var
+* Tehdit yok
+
+### 🧠 Sebep
+
+* Custom marker (View) kullanılıyor
+* Ama içindeki animasyon **çizilmiyor**
+
+### 🧪 Teşhis
+
+* Düz kırmızı View koyduk
+* Göründü → Marker var
+
+📌 Ders:
+
+> Sorunu **parçalara ayırarak test etmek** şarttır.
+
+------------------------------------------------------
+
+# 🧩 8️⃣ Animated.View + Marker (iOS BUG)
+
+### ❌ Belirti
+
+* Animated olan daire görünmüyor
+* Düz View görünüyor
+
+### 🧠 Sebep
+
+* iOS, Marker içindeki Animated.View’leri snapshot alamıyor
+
+### ❌ Yanlış Yaklaşım
+
+* `scale` animasyonu
+* Küçük view
+* Düşük opacity
+
+### ✅ Doğru Çözüm
+
+* Animated sadece `opacity`
+* Animated dış wrapper
+* İçte sabit View
+
+```js
+<Animated.View style={{ opacity }}>
+  <View style={circle} />
+</Animated.View>
+```
+
+📌 Ders:
+
+> Platform bug’ları **Google’dan değil, deneyimden öğrenilir**.
+
+------------------------------------------------------
+
+# 🧩 9️⃣ Marker.Animated Yanılgısı
+
+### ❌ Belirti
+
+* “Animated” görünmüyor
+
+### 🧠 Sebep
+
+* `Marker.Animated` sadece **konum animasyonu** içindir
+* Görsel animasyon için uygun değil
+
+### ✅ Çözüm
+
+* Normal `Marker`
+* İçinde Animated View
+
+📌 Ders:
+
+> İsmi Animated olan her şey her animasyon için değildir.
+
+------------------------------------------------------
+
+# 🧠 GENEL KAZANIMLARIN
+
+Bu süreçte sen şunları öğrendin:
+
+✔️ React Native layout mantığı
+✔️ iOS – Android farkları
+✔️ Harita + custom marker gerçekleri
+✔️ Bug’ı **tahmin ederek değil test ederek** çözme
+✔️ Profesyonel yaklaşım: “önce izolasyon, sonra çözüm”
+
+------------------------------------------------------
+
